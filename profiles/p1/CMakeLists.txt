@@ -60,6 +60,15 @@ if(PSPRECOMP_BUILD_TESTS AND PSPRECOMP_BUILD_PROFILE_TESTS)
     add_executable(p1_frame_pacing_tests tests/frame_pacing_tests.cpp)
     target_include_directories(p1_frame_pacing_tests PRIVATE "${P2_COMMON_DIR}/host")
     add_test(NAME p1_frame_pacing_tests COMMAND p1_frame_pacing_tests)
+    add_executable(p1_software_text_render_tests
+        tests/software_text_render_tests.cpp
+        "${P2_COMMON_DIR}/host/p2_soft_gpu.cpp"
+        "${P2_COMMON_DIR}/host/p2_texture_decode.cpp")
+    target_include_directories(p1_software_text_render_tests PRIVATE
+        "${PROJECT_SOURCE_DIR}/include"
+        "${P2_COMMON_DIR}/host")
+    target_link_libraries(p1_software_text_render_tests PRIVATE psprecomp_core)
+    add_test(NAME p1_software_text_render_tests COMMAND p1_software_text_render_tests)
     # Needs the user's own dump and generated code, so it only exists on machines that have them.
     if(P1_GENERATED AND EXISTS "${P1_PROFILE_DIR}/game/EBOOT.ELF")
         add_test(NAME p1_hle_imports_covered COMMAND Yakumo "${P1_PROFILE_DIR}/game")
